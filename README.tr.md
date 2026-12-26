@@ -1,31 +1,12 @@
-# Sinematek
+# Sinematheque
 
-[English](README.md)
+[Kurulum](#kurulum) · [Gezinti](#gezinti) · [English](README.md)
 
 Jellyfin'in web arayüzünü eski bir sinema salonuna çeviren özel CSS. Jellyfin'le gelen Purple Haze temasının üstüne kuruluyor. Tek bir CSS dosyası, eklenti ya da JavaScript yok.
 
-!\[Ana sayfa](screenshots/home.jpg)
+![Ana sayfa](screenshots/home.jpg)
 
 Film arşivimin klasör gibi görünmesinden sıkılmıştım. Ufak tefek değiştireyim derken buraya geldi.
-
-## Neler var
-
-Ana sayfada kütüphanenin adı, ampulleri sırayla yanan bir tabelada duruyor. İzlemeye Devam Et bölümü film şeridi, yanındaki makara sayfa kaydıkça dönüyor. Bir afişin üstüne gelince salon kararıyor, afişin arkasından altın ışık sızıyor.
-
-!\[Film sayfası](screenshots/film.jpg)
-
-Film sayfasında afiş ışıklı bir vitrinde. İzlemediğin filmde panoda BU AKŞAM, izlediğinde YENİDEN GÖSTERİM yazıyor. Ses ve altyazı seçimi bir biletin üstünde. Filmi izlendi yapınca biletin ucu kopuyor, favoriye alınca damga basılıyor.
-
-!\[Oyuncular](screenshots/cast.jpg)
-
-Oyuncular kulis aynasının önünde. Sahneler film karesi gibi diziliyor, her film sayfası da sessiz film kartıyla bitiyor.
-
-|||
-|-|-|
-|!\[Kütüphane](screenshots/library.jpg)|!\[Oyuncu sayfası](screenshots/person.jpg)|
-|!\[Arama](screenshots/search.jpg)|!\[Son](screenshots/end.jpg)|
-
-Görüntülerdeki filmler ve kişiler uydurma.
 
 ## Kurulum
 
@@ -35,7 +16,7 @@ Görüntülerdeki filmler ve kişiler uydurma.
 4. En üste şunu yapıştırıp kaydet:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/oezcelik55/jellyfin-sinematek@v1.0.0/sinematek.css");
+@import url("https://cdn.jsdelivr.net/gh/oezcelik55/jellyfin-sinematheque@v1.0.0/sinematek.css");
 ```
 
 5. Sayfayı Ctrl+Shift+R ile yenile.
@@ -60,12 +41,154 @@ Tabeladaki yazıları beğenmezsen import satırının altına şunu ekleyip tı
 
 ## Bilmen gerekenler
 
-* Jellyfin 12.4 için yazıldı. Eski sürümlerde sayfa yapısı farklı, bozulma olur.
-* Ben Windows'ta Chrome ile kullanıyorum. Firefox ve Safari'de denenmedi.
-* Telefon ekranında da çalışıyor ama bazı ayrıntılar yalnızca masaüstünde var.
-* Yönetim paneli özel CSS yüklemiyor, orada bir şey değişmez. TV düzeni için de bir şey yok.
-* Sistemde hareketi azalt seçeneği açıksa animasyonlar kapanıyor.
-* Yazı tipi (Sofia Sans Extra Condensed) Google Fonts'tan geliyor. İstemiyorsan dosyayı indir, ilk satırını sil, kalanını yapıştır. Bilgisayarındaki bir yazı tipine döner.
+- Jellyfin 12.4 için yazıldı. Eski sürümlerde sayfa yapısı farklı, bozulma olur.
+- Ben Windows'ta Chrome ile kullanıyorum. Firefox ve Safari'de denenmedi.
+- Telefon ekranında da çalışıyor ama bazı ayrıntılar yalnızca masaüstünde var.
+- Yönetim paneli özel CSS yüklemiyor, orada bir şey değişmez. TV düzeni için de bir şey yok.
+- Sistemde hareketi azalt seçeneği açıksa animasyonlar kapanıyor.
+- Yazı tipi (Sofia Sans Extra Condensed) Google Fonts'tan geliyor. İstemiyorsan dosyayı indir, ilk satırını sil, kalanını yapıştır. Bilgisayarındaki bir yazı tipine döner.
+
+## Gezinti
+
+Görüntülerdeki filmler ve kişiler uydurma.
+
+### Ana sayfa
+
+Kütüphanenin adı tabelada, ampuller sırayla yanıyor.
+
+![Kütüphanenin adı tabelada, ampuller sırayla yanıyor](screenshots/marquee.gif)
+
+Adın üstüne gelince hepsi birden yanıyor.
+
+![Adın üstüne gelince hepsi birden yanıyor](screenshots/gala.jpg)
+
+İzlemeye Devam Et bir film şeridi. Makara sayfa kaydıkça dönüyor.
+
+![İzlemeye Devam Et bir film şeridi](screenshots/continue.jpg)
+
+Son eklenenler.
+
+![Son eklenenler](screenshots/latest.jpg)
+
+Sayfalar art deco yelpazelerle bitiyor.
+
+![Sayfalar art deco yelpazelerle bitiyor](screenshots/frieze.jpg)
+
+### Kütüphane
+
+Afiş duvarı. İzlenen filmlerin köşesi zımbalı.
+
+![Afiş duvarı](screenshots/library.jpg)
+
+Afişin üstüne gelince kenarında bir fitil dolaşıyor, sonra arkasından altın ışık sızıyor.
+
+![Afişin üstüne gelince kenarında bir fitil dolaşıyor, sonra arkasından altın ışık sızıyor](screenshots/gold.gif)
+
+| İmlecin altındaki harf büyüyor. | Menüler basılı program gibi. |
+|---|---|
+| ![İmlecin altındaki harf büyüyor](screenshots/lens.jpg) | ![Menüler basılı program gibi](screenshots/sort.jpg) |
+
+Hepsini Oynat bir bilet.
+
+![Hepsini Oynat bir bilet](screenshots/play-all.jpg)
+
+### Film sayfası
+
+Açılış. Oynat düğmesinin üstünde klaket var.
+
+![Açılış](screenshots/film-top.jpg)
+
+Kaydırınca görüntü şeritlere bölünüyor.
+
+![Kaydırınca görüntü şeritlere bölünüyor](screenshots/slices.gif)
+
+Afiş vitrinde, ses ve altyazı biletin üstünde.
+
+![Afiş vitrinde, ses ve altyazı biletin üstünde](screenshots/film.jpg)
+
+| İzlemediysen: BU AKŞAM. | İzlediysen: YENİDEN GÖSTERİM. |
+|---|---|
+| ![İzlemediysen: BU AKŞAM](screenshots/sign-unwatched.jpg) | ![İzlediysen: YENİDEN GÖSTERİM](screenshots/sign-watched.jpg) |
+
+| Favoriye damga basılıyor. | İzlenince biletin ucu kopuyor. |
+|---|---|
+| ![Favoriye damga basılıyor](screenshots/ticket.jpg) | ![İzlenince biletin ucu kopuyor](screenshots/ticket-torn.jpg) |
+
+Oyuncunun üstüne gelince spot iniyor, ayna ampulleri yanıyor.
+
+![Oyuncunun üstüne gelince spot iniyor, ayna ampulleri yanıyor](screenshots/cast.jpg)
+
+Yönetmenin adı kendi koltuğunun sırtında.
+
+![Yönetmenin adı kendi koltuğunun sırtında](screenshots/crew.jpg)
+
+Bölümlerin arasında kadife halat.
+
+![Bölümlerin arasında kadife halat](screenshots/rope.jpg)
+
+Sahneler film karesi gibi.
+
+![Sahneler film karesi gibi](screenshots/scenes.jpg)
+
+Benzer filmler.
+
+![Benzer filmler](screenshots/similar.jpg)
+
+Ve kapanış kartı.
+
+![Ve kapanış kartı](screenshots/end.jpg)
+
+### Kişiler, koleksiyonlar, diziler
+
+Oyuncu sayfası. Açılırken ampuller tek tek yanıyor.
+
+![Oyuncu sayfası](screenshots/person.jpg)
+
+| Koleksiyon. | Dizi. |
+|---|---|
+| ![Koleksiyon](screenshots/collection.jpg) | ![Dizi](screenshots/series.jpg) |
+
+### Oynatıcı
+
+Zaman çizgisi film kareleri, imleç kesim çizgisi.
+
+![Zaman çizgisi film kareleri, imleç kesim çizgisi](screenshots/player.jpg)
+
+Duraklatınca ara veriliyor. Harflerin içinde görüntünün negatifi var.
+
+![Duraklatınca ara veriliyor](screenshots/pause.jpg)
+
+Yüklenirken film başı geri sayımı.
+
+![Yüklenirken film başı geri sayımı](screenshots/loading.jpg)
+
+### Geri kalanlar
+
+Arama. Yer göstericinin feneri baktığın filmin adına tutuluyor.
+
+![Arama](screenshots/search.jpg)
+
+Arama sonuçları.
+
+![Arama sonuçları](screenshots/results.jpg)
+
+Favoriler ışıklı masada.
+
+![Favoriler ışıklı masada](screenshots/favorites.jpg)
+
+Giriş sayfası, perdelerin arasında.
+
+![Giriş sayfası, perdelerin arasında](screenshots/login.jpg)
+
+| Ayarlar fuaye panosunda. | Film menüsü. |
+|---|---|
+| ![Ayarlar fuaye panosunda](screenshots/settings.jpg) | ![Film menüsü](screenshots/menu.jpg) |
+
+### Telefon
+
+| Ana sayfa | Kütüphane | Film | Sahneler |
+|---|---|---|---|
+| ![Ana sayfa](screenshots/m-home.jpg) | ![Kütüphane](screenshots/m-library.jpg) | ![Film](screenshots/m-film.jpg) | ![Sahneler](screenshots/m-scenes.jpg) |
 
 ## Emeği geçenler
 
@@ -76,4 +199,3 @@ Purple Haze, [Jellyfin](https://github.com/jellyfin/jellyfin-web)'in kendi temas
 Bozuk bir şey görürsen ekran görüntüsü ve Jellyfin sürümünle birlikte issue aç.
 
 [MIT](LICENSE)
-

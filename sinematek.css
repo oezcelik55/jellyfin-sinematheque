@@ -1,0 +1,2326 @@
+@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@500;700;900&display=swap");
+
+/* ==========================================================================
+   SİNEMATEK 1.0.0
+   Jellyfin Web 12.4, Purple Haze teması üstüne.
+
+    1-5   film, dizi, koleksiyon ve kişi sayfaları
+    6-11  ana sayfa, kütüphane, favoriler, arama, giriş, ayarlar
+   12-17  menüler, pencereler, formlar, yükleniyor, oynatıcı, yan menü
+   18     tabela, perde, film şeridi, bilet, projektör, SON
+   19     klaket, yıldız, ARA, silme geçişi
+   20     karanlık oda, ışıklı masa, yönetmen koltuğu, kurgu masası
+   21     kulis aynası, fitil
+   22     sessiz film kartı, kadife halat, yelpaze frizi
+   23     afiş vitrini, film makarası, fener, gala tabelası
+   24     mühür, koparılan bilet, gişe düğmesi, mercek, harf panosu, sahne şeridi
+
+   Yönetim paneli özel CSS yüklemediği için orada görünmez.
+   ========================================================================== */
+
+/* 1 · MONTAJ DİLİMLERİ --------------------------------------------------------
+   Görsel 12 dikey şeride bölünür; tek şeritler aşağı, çiftler yukarı kayar.
+   Açılışta ters yönde oynar. */
+@keyframes sn-dilim {
+    0% { clip-path: polygon(0 0, 8.3% 0, 8.3% 0, 16.7% 0, 16.7% 0, 25% 0, 25% 0, 33.3% 0, 33.3% 0, 41.7% 0, 41.7% 0, 50% 0, 50% 0, 58.3% 0, 58.3% 0, 66.7% 0, 66.7% 0, 75% 0, 75% 0, 83.3% 0, 83.3% 0, 91.7% 0, 91.7% 0, 100% 0, 100% 100%, 91.7% 100%, 91.7% 100%, 83.3% 100%, 83.3% 100%, 75% 100%, 75% 100%, 66.7% 100%, 66.7% 100%, 58.3% 100%, 58.3% 100%, 50% 100%, 50% 100%, 41.7% 100%, 41.7% 100%, 33.3% 100%, 33.3% 100%, 25% 100%, 25% 100%, 16.7% 100%, 16.7% 100%, 8.3% 100%, 8.3% 100%, 0 100%); }
+    20% { clip-path: polygon(0 0, 8.3% 0, 8.3% 21.6%, 16.7% 21.6%, 16.7% 0, 25% 0, 25% 7.4%, 33.3% 7.4%, 33.3% 0, 41.7% 0, 41.7% 15.6%, 50% 15.6%, 50% 0, 58.3% 0, 58.3% 2.8%, 66.7% 2.8%, 66.7% 0, 75% 0, 75% 25.9%, 83.3% 25.9%, 83.3% 0, 91.7% 0, 91.7% 10.4%, 100% 10.4%, 100% 100%, 91.7% 100%, 91.7% 100%, 83.3% 100%, 83.3% 100%, 75% 100%, 75% 100%, 66.7% 100%, 66.7% 100%, 58.3% 100%, 58.3% 100%, 50% 100%, 50% 100%, 41.7% 100%, 41.7% 100%, 33.3% 100%, 33.3% 100%, 25% 100%, 25% 100%, 16.7% 100%, 16.7% 100%, 8.3% 100%, 8.3% 99.7%, 0 99.7%); }
+    35% { clip-path: polygon(0 0, 8.3% 0, 8.3% 57.5%, 16.7% 57.5%, 16.7% 0, 25% 0, 25% 37.6%, 33.3% 37.6%, 33.3% 0, 41.7% 0, 41.7% 50%, 50% 50%, 50% 0, 58.3% 0, 58.3% 28.2%, 66.7% 28.2%, 66.7% 0, 75% 0, 75% 62.4%, 83.3% 62.4%, 83.3% 0, 91.7% 0, 91.7% 42.5%, 100% 42.5%, 100% 100%, 91.7% 100%, 91.7% 96.2%, 83.3% 96.2%, 83.3% 100%, 75% 100%, 75% 100%, 66.7% 100%, 66.7% 100%, 58.3% 100%, 58.3% 91.1%, 50% 91.1%, 50% 100%, 41.7% 100%, 41.7% 100%, 33.3% 100%, 33.3% 100%, 25% 100%, 25% 98%, 16.7% 98%, 16.7% 100%, 8.3% 100%, 8.3% 80.5%, 0 80.5%); }
+    50% { clip-path: polygon(0 0, 8.3% 0, 8.3% 89.6%, 16.7% 89.6%, 16.7% 0, 25% 0, 25% 74.1%, 33.3% 74.1%, 33.3% 0, 41.7% 0, 41.7% 84.4%, 50% 84.4%, 50% 0, 58.3% 0, 58.3% 64.8%, 66.7% 64.8%, 66.7% 0, 75% 0, 75% 92.6%, 83.3% 92.6%, 83.3% 0, 91.7% 0, 91.7% 78.4%, 100% 78.4%, 100% 100%, 91.7% 100%, 91.7% 69.5%, 83.3% 69.5%, 83.3% 100%, 75% 100%, 75% 92.6%, 66.7% 92.6%, 66.7% 100%, 58.3% 100%, 58.3% 59.9%, 50% 59.9%, 50% 100%, 41.7% 100%, 41.7% 86.2%, 33.3% 86.2%, 33.3% 100%, 25% 100%, 25% 74.1%, 16.7% 74.1%, 16.7% 100%, 8.3% 100%, 8.3% 45%, 0 45%); }
+    65% { clip-path: polygon(0 0, 8.3% 0, 8.3% 100%, 16.7% 100%, 16.7% 0, 25% 0, 25% 98%, 33.3% 98%, 33.3% 0, 41.7% 0, 41.7% 100%, 50% 100%, 50% 0, 58.3% 0, 58.3% 93.9%, 66.7% 93.9%, 66.7% 0, 75% 0, 75% 100%, 83.3% 100%, 83.3% 0, 91.7% 0, 91.7% 99.3%, 100% 99.3%, 100% 100%, 91.7% 100%, 91.7% 32.8%, 83.3% 32.8%, 83.3% 100%, 75% 100%, 75% 62.4%, 66.7% 62.4%, 66.7% 100%, 58.3% 100%, 58.3% 23.7%, 50% 23.7%, 50% 100%, 41.7% 100%, 41.7% 52.5%, 33.3% 52.5%, 33.3% 100%, 25% 100%, 25% 37.6%, 16.7% 37.6%, 16.7% 100%, 8.3% 100%, 8.3% 12%, 0 12%); }
+    80% { clip-path: polygon(0 0, 8.3% 0, 8.3% 100%, 16.7% 100%, 16.7% 0, 25% 0, 25% 100%, 33.3% 100%, 33.3% 0, 41.7% 0, 41.7% 100%, 50% 100%, 50% 0, 58.3% 0, 58.3% 100%, 66.7% 100%, 66.7% 0, 75% 0, 75% 100%, 83.3% 100%, 83.3% 0, 91.7% 0, 91.7% 100%, 100% 100%, 100% 100%, 91.7% 100%, 91.7% 4.9%, 83.3% 4.9%, 83.3% 100%, 75% 100%, 75% 25.9%, 66.7% 25.9%, 66.7% 100%, 58.3% 100%, 58.3% 1.3%, 50% 1.3%, 50% 100%, 41.7% 100%, 41.7% 17.5%, 33.3% 17.5%, 33.3% 100%, 25% 100%, 25% 7.4%, 16.7% 7.4%, 16.7% 100%, 8.3% 100%, 8.3% 0, 0 0); }
+    100% { clip-path: polygon(0 0, 8.3% 0, 8.3% 100%, 16.7% 100%, 16.7% 0, 25% 0, 25% 100%, 33.3% 100%, 33.3% 0, 41.7% 0, 41.7% 100%, 50% 100%, 50% 0, 58.3% 0, 58.3% 100%, 66.7% 100%, 66.7% 0, 75% 0, 75% 100%, 83.3% 100%, 83.3% 0, 91.7% 0, 91.7% 100%, 100% 100%, 100% 100%, 91.7% 100%, 91.7% 0, 83.3% 0, 83.3% 100%, 75% 100%, 75% 0, 66.7% 0, 66.7% 100%, 58.3% 100%, 58.3% 0, 50% 0, 50% 100%, 41.7% 100%, 41.7% 0, 33.3% 0, 33.3% 100%, 25% 100%, 25% 0, 16.7% 0, 16.7% 100%, 8.3% 100%, 8.3% 0, 0 0); }
+}
+
+/* Anamorfik mercek: başlık kaydırdıkça dikey uzar */
+@keyframes sn-anamorfik {
+    to { transform: scaleY(2.1); }
+}
+
+/* Hazine ışığının dönen huzmeleri */
+@property --sn-aci {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes sn-dogus {
+    from { opacity: 0; }
+}
+
+@keyframes sn-huzme {
+    to { --sn-aci: 360deg; }
+}
+
+/* Film başı geri sayımı */
+@keyframes sn-kol {
+    to { rotate: 1turn; }
+}
+
+@keyframes sn-sayim {
+    0%, 33.2% { content: "3"; }
+    33.3%, 66.5% { content: "2"; }
+    66.6%, 100% { content: "1"; }
+}
+
+:root {
+    --sn-ink: #070618;                       /* salon karanlığı */
+    --sn-sheet: #45128a;                     /* program kâğıdı */
+    --sn-paper: #f3effc;
+    --sn-mute: #b7afd2;
+    --sn-line: rgba(214, 196, 255, 0.3);
+    --sn-violet: #6a2fc4;                    /* koyu zeminde dev sözcükler */
+    --sn-gold: #ffc62e;                      /* ampul, hazine ışığı, zımba */
+    --sn-pink: #ff77f1;                      /* Purple Haze'in kendi ikincil rengi */
+    --sn-display: "Sofia Sans Extra Condensed", "Bahnschrift Condensed", "Arial Narrow", sans-serif;
+
+    /* Ekrandaki yazılar. Başka dil için yalnız tırnak içini değiştir (texts shown on screen) */
+    --sn-yazi-izlenmedi: "BU AKŞAM";         /* poster sign, unwatched */
+    --sn-yazi-izlendi: "YENİDEN GÖSTERİM";   /* poster sign, watched */
+    --sn-yazi-favori: "FAVORİ";              /* ticket stamp */
+    --sn-yazi-ara: "ARA";                    /* pause screen */
+    --sn-yazi-son: "SON";                    /* end of the film page */
+}
+
+/* Jellyfin'in kendi paleti: MUI bileşenlerinin tamamı buradan beslenir */
+:root[data-theme] {
+    --jf-shape-borderRadius: 0px;
+    --jf-card-borderRadius: 2px;
+    --jf-palette-primary-main: #ff77f1;
+    --jf-palette-primary-light: #ffb3f7;
+    --jf-palette-primary-dark: #f3effc;
+    --jf-palette-primary-mainChannel: 255 119 241;
+    --jf-palette-primary-contrastText: #070618;
+    --jf-palette-secondary-main: #ff77f1;
+    --jf-palette-secondary-mainChannel: 255 119 241;
+    --jf-palette-background-default: #070618;
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-background-paper: #1c0a3d;
+    --jf-palette-AppBar-defaultBg: #070618;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-action-hover: rgba(255, 119, 241, 0.16);
+    --jf-palette-divider: rgba(214, 196, 255, 0.22);
+    --jf-palette-text-primary: #f3effc;
+    --jf-palette-text-secondary: #d3c5f2;
+    --jf-palette-FilledInput-bg: rgba(183, 160, 255, 0.1);
+    scrollbar-color: #6a2fc4 #070618;
+}
+
+/* 2 · FON (sayfanın dışındaki sabit katmanlar) ------------------------------ */
+html {
+    background: #45128a;                      /* dilimlerin arkasından çıkan mor */
+}
+
+/* Kök öğede :has() yok: kaydırmada bütün sayfayı yeniden hesaplatıyordu */
+.layout-desktop {
+    & .backgroundContainer.withBackdrop {
+        opacity: 1;
+        background-color: transparent;
+        background-size: auto, cover, cover, cover;
+        background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+        background-image:
+            /* film greni */
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.16'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"),
+            linear-gradient(to bottom, rgba(7, 6, 24, 0.7) 0, rgba(7, 6, 24, 0) 8rem),
+            linear-gradient(to top, #070618 4%, rgba(7, 6, 24, 0.72) 38%, rgba(7, 6, 24, 0) 72%),
+            linear-gradient(to right, rgba(9, 6, 32, 0.6), rgba(9, 6, 32, 0) 60%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        & .backdropImageFadeIn {
+            animation: sn-dilim 1000ms linear reverse both;
+        }
+
+        @supports (animation-timeline: scroll()) {
+            & .backdropContainer {
+                animation: sn-dilim linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 70vh;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        & .backdropImageFadeIn {
+            animation: none;
+        }
+    }
+}
+
+/* 3 · ORTAK GÖRÜNÜM (masaüstü + mobil) --------------------------------------- */
+.itemDetailPage:has(.btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="BoxSet"]), .detailImageContainer .cardImageIcon.person) {
+    color: var(--sn-paper);
+
+    & .detailLogo,
+    & .itemGenres:empty {
+        display: none;
+    }
+
+    /* Afiş */
+    & .detailImageContainer .cardScalable {
+        border-radius: 2px;
+        box-shadow: 0 1.8rem 3rem -0.8rem rgba(2, 1, 12, 0.85);
+    }
+
+    /* Başlık */
+    & .nameContainer h1 {
+        margin: 0;
+        font-family: var(--sn-display);
+        font-size: 3.6rem;
+        font-weight: 900;
+        line-height: 0.86;
+        letter-spacing: -0.01em;
+        color: var(--sn-paper);
+        white-space: normal;
+        overflow: visible;
+        text-wrap: balance;
+        text-shadow: 0 0 2rem rgba(7, 6, 24, 0.5);
+    }
+
+    & .itemName.originalTitle {
+        margin: 0.7rem 0 0;
+        font-size: 1.15rem;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--sn-mute);
+        white-space: normal;
+    }
+
+    /* Bilgi etiketleri */
+    & .itemMiscInfo-primary {
+        gap: 0.4rem 1.3rem;
+
+        & .mediaInfoItem {
+            margin: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        & .mediaInfoItem.mediaInfoOfficialRating {
+            padding: 0.05rem 0.5rem;
+            border: 1px solid currentColor;
+            border-radius: 0;
+            background: none;
+            color: var(--sn-paper);
+        }
+
+        & .endsAt {
+            color: var(--sn-mute);
+        }
+    }
+
+    /* İşlem düğmeleri */
+    & .mainDetailButtons .detailButton {
+        border-radius: 0;
+
+        &.btnPlay {
+            background: var(--sn-paper);
+            color: var(--sn-ink);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--sn-pink);
+            outline-offset: 3px;
+        }
+    }
+
+    /* Slogan ve özet */
+    & .tagline {
+        margin: 0 0 1.2rem;
+        font-family: var(--sn-display);
+        font-size: 2.4rem;
+        font-weight: 700;
+        line-height: 0.98;
+        color: var(--sn-pink);
+        text-wrap: balance;
+    }
+
+    & .overview {
+        max-width: 66ch;
+        margin: 0;
+        line-height: 1.65;
+
+        & p {
+            margin: 0;
+        }
+    }
+
+    & .overview-controls {
+        justify-content: flex-start;
+        margin: 0.4rem 0 0 -0.8rem;
+    }
+
+    & :is(.itemTags, .itemExternalLinks) {
+        max-width: 72ch;
+        line-height: 1.7;
+        color: #d3c5f2;
+
+        & a {
+            font-weight: 400;
+        }
+    }
+
+    & :is(.detailsGroupItem .label, .trackSelections .selectLabel) {
+        color: #d3c5f2;
+    }
+
+    & .trackSelections .detailTrackSelect:not([disabled]) {
+        padding: 0.35rem 2rem 0.35rem 0.6rem;
+        text-overflow: ellipsis;
+        border: 1px solid var(--sn-line);
+        border-radius: 0;
+        background-color: #2c0a5c;
+    }
+
+    /* Alt bölümler */
+    & .detailPageSecondaryContainer {
+        padding-top: 0;
+        background: var(--sn-ink);
+        overflow-x: clip;
+    }
+
+    & .detailPageSecondaryContainer .sectionTitle {
+        font-family: var(--sn-display);
+        font-size: 3rem;
+        font-weight: 900;
+        line-height: 0.9;
+    }
+
+    /* Oyuncular */
+    & #castContent .personCard {
+        & .cardOverlayContainer {
+            background: none;                /* hover perdesi rengi örtmesin */
+        }
+
+        & .cardText-first {
+            padding-top: 0.7rem;
+            font-family: var(--sn-display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        & .cardText-secondary {
+            color: var(--sn-mute);
+        }
+    }
+
+    /* Benzer filmler ve koleksiyon: 2:3 afiş, tam ad */
+    & :is(#similarCollapsible, #collectionsCollapsible, #listChildrenCollapsible, .collectionItems) {
+        & .cardScalable {
+            border-radius: 2px;
+        }
+
+        & .cardText {
+            text-align: start !important;    /* Jellyfin ortalamayı !important ile veriyor */
+        }
+
+        & .cardText-first {
+            padding-top: 0.7rem;
+            font-family: var(--sn-display);
+            font-size: 1.45rem;
+            font-weight: 700;
+            line-height: 1;
+            white-space: normal;
+        }
+
+        & .cardText-secondary {
+            color: var(--sn-mute);
+        }
+    }
+}
+
+/* 4 · MASAÜSTÜ DÜZENİ -------------------------------------------------------- */
+.layout-desktop .itemDetailPage:has(.btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="BoxSet"]), .detailImageContainer .cardImageIcon.person) {
+    & .itemBackdrop {
+        height: clamp(4rem, 11vh, 8rem);
+    }
+
+    & .detailPageWrapperContainer {
+        background: none;
+    }
+
+    /* Izgara: dört bilgi sütunu | afiş */
+    & .detailPagePrimaryContainer {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) clamp(13rem, 21vw, 27rem);
+        grid-template-rows: repeat(5, max-content) 1fr;
+        column-gap: clamp(1.2rem, 2.2vw, 3rem);
+        padding: 0 3.3%;
+        overflow-x: clip;
+    }
+
+    /* Program kâğıdı: slogan, özet, teknik bilgi ve künyenin zemini */
+    & .detailPagePrimaryContainer::before {
+        content: "";
+        grid-area: 5 / 1 / 7 / -1;
+        margin-inline: -5vw;
+        background: rgba(69, 18, 138, 0.9);  /* film karesi mürekkebin altından sezilir */
+    }
+
+    & :is(.detailRibbon, .infoWrapper, .detailPagePrimaryContent, .detailSection, .itemDetailsGroup) {
+        display: contents;
+    }
+
+    & .detailPagePrimaryContent::after,
+    & .itemDetailsGroup > :empty {
+        display: none;
+    }
+
+    & .nameContainer {
+        grid-area: 1 / 1 / 2 / -1;
+        position: relative;
+        flex-wrap: nowrap;
+        justify-content: flex-end;           /* uzun başlık yukarı doğru büyür */
+        min-height: clamp(14rem, 44vh, 34rem);
+    }
+
+    & .nameContainer h1 {
+        margin-inline-start: -0.03em;
+        font-size: clamp(4.5rem, 9.6vw, 14rem);
+        transform-origin: 0 100%;
+
+        @media (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: scroll()) {
+                animation: sn-anamorfik linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 60vh;
+            }
+        }
+    }
+
+    & .itemName.originalTitle {
+        font-size: 1.35rem;
+    }
+
+    /* Afiş görselden program kâğıdına sarkar */
+    & .detailImageContainer.hide-mobile {
+        grid-area: 2 / 5 / 7 / 6;
+        position: relative;
+        z-index: 1;
+        margin: 1.6rem 0 3rem;
+
+        & .card {
+            float: none;
+            top: 0;
+            left: 0;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            contain: layout style;           /* gölgenin kırpılmasını önler */
+        }
+    }
+
+    & .itemMiscInfo-primary {
+        grid-area: 3 / 1 / 4 / 5;
+        margin-top: 0.7rem;
+        font-size: 1.05rem;
+    }
+
+    & .mainDetailButtons {
+        grid-area: 4 / 1 / 5 / 5;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 2.5rem 0 2.6rem;
+        font-size: 100%;
+
+        & .detailButton:not(.btnPlay) {
+            background: rgba(7, 6, 24, 0.5);
+            box-shadow: inset 0 0 0 1px var(--sn-line);
+        }
+
+        & .btnPlay:not(.hide) {
+            flex-direction: row;
+            gap: 0.5rem;
+        }
+
+        /* Yazı düğmenin kendi title değerinden gelir: Oynat / Sürdür */
+        & .btnPlay::after {
+            content: attr(title);
+            padding-inline-end: 0.8rem;
+            font-family: var(--sn-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+    }
+
+    & .detailSectionContent {
+        grid-area: 5 / 1 / 6 / 4;
+        position: relative;
+        padding-top: 2.4rem;
+    }
+
+    & .tagline {
+        font-size: clamp(2.4rem, 3.4vw, 4.4rem);
+    }
+
+    & .trackSelections {
+        grid-area: 5 / 4 / 6 / 5;
+        position: relative;
+        align-self: start;
+        margin-top: 2.6rem;
+        padding: 1.3rem 1.5rem 5.4rem;
+        background: var(--sn-paper);
+        /* iki yanda koparma çentiği */
+        mask:
+            radial-gradient(circle at 0 calc(100% - 4.4rem), transparent 0.7rem, #000 0.75rem) left / 51% 100% no-repeat,
+            radial-gradient(circle at 100% calc(100% - 4.4rem), transparent 0.7rem, #000 0.75rem) right / 51% 100% no-repeat;
+
+        /* koparma çizgisi ve barkod */
+        &::after {
+            content: "";
+            position: absolute;
+            inset: auto 1.5rem 0.9rem;
+            height: 3.5rem;
+            background:
+                repeating-linear-gradient(to right, var(--sn-ink) 0 0.45rem, transparent 0.45rem 0.9rem) top / 100% 2px no-repeat,
+                repeating-linear-gradient(to right,
+                    var(--sn-ink) 0 3px, transparent 3px 5px, var(--sn-ink) 5px 6px, transparent 6px 10px,
+                    var(--sn-ink) 10px 15px, transparent 15px 17px, var(--sn-ink) 17px 19px, transparent 19px 25px) bottom / 100% 2.5rem no-repeat;
+        }
+
+        & .selectContainer {
+            position: relative;
+            flex-direction: column;
+            margin: 0 0 0.9rem !important;   /* Jellyfin burada !important kullanıyor */
+        }
+
+        & .selectLabel {
+            flex-basis: auto;
+            color: var(--sn-sheet);
+        }
+
+        & .detailTrackSelect:is(select) {
+            width: 100%;
+            font-weight: 700;
+            color: var(--sn-ink);
+            opacity: 1;
+
+            &[disabled] {
+                padding-inline: 0;
+                color: var(--sn-ink) !important; /* Jellyfin burada !important kullanıyor */
+            }
+
+            &:not([disabled]) {
+                padding-inline-start: 0;
+                border-width: 0 0 2px;
+                border-color: var(--sn-ink);
+                background-color: transparent;
+            }
+
+            & option {
+                background: var(--sn-paper);
+            }
+        }
+
+        & .selectArrowContainer {
+            color: var(--sn-ink);
+            top: auto;
+            right: 0.4rem;
+            bottom: 0.35rem;
+        }
+    }
+
+    /* Künye: afiş altı jenerik gibi, adlar büyük */
+    & .itemDetailsGroup > div {
+        position: relative;
+
+        &:nth-child(3) { grid-area: 2 / 1 / 3 / 5; }   /* Yönetmen */
+        &:nth-child(4) { grid-area: 6 / 1 / 7 / 2; }   /* Senarist */
+        &:nth-child(5) { grid-area: 6 / 2 / 7 / 4; }   /* Yapım */
+        &:nth-child(6) { grid-area: 6 / 4 / 7 / 5; }   /* Türler */
+    }
+
+    & .detailsGroupItem {
+        flex-direction: column;
+        margin: 2rem 0 3rem !important;      /* Jellyfin burada !important kullanıyor */
+        padding-top: 0.7rem;
+        border-top: 3px solid var(--sn-paper);
+
+        & .label {
+            flex-basis: auto;
+        }
+
+        & .focuscontainer-x {
+            font-family: var(--sn-display);
+            font-size: 1.75rem;
+            line-height: 1.05;
+        }
+    }
+
+    & .itemDetailsGroup > :nth-child(3) .detailsGroupItem {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.5rem;
+        max-width: none;
+        margin: 1.5rem 0 0 !important;       /* Jellyfin burada !important kullanıyor */
+        padding: 0;
+        border: 0;
+
+        & .focuscontainer-x {
+            font-size: 2.4rem;
+        }
+    }
+
+    /* Oyuncular: başlık dikey, portre boyu afiş sırasına göre küçülür */
+    & #castCollapsible:not(.hide) {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        column-gap: 2.4rem;
+        align-items: end;
+        margin: 0;
+        padding: 4.5rem 0 1rem;
+
+        & .sectionTitle {
+            grid-column: 1;
+            margin: 0;
+            padding: 0;
+            writing-mode: vertical-rl;
+            rotate: 180deg;
+            font-size: clamp(4.5rem, 7vw, 9rem);
+            line-height: 0.8;
+            color: var(--sn-pink);
+        }
+    }
+
+    /* Kayan portreler dikey başlığın üstüne binmesin; ışık yukarı taşabilsin */
+    & #castCollapsible .emby-scroller {
+        overflow-x: clip;
+        overflow-y: visible;
+    }
+
+    & #castContent {
+        align-items: flex-end;
+
+        & .personCard {
+            width: 8.6vw;
+
+            &:nth-child(1) { width: 14vw; }
+            &:nth-child(2) { width: 12.4vw; }
+            &:nth-child(3) { width: 11vw; }
+            &:nth-child(4) { width: 9.8vw; }
+
+            &:nth-child(1) .cardText-first { font-size: 2.5rem; }
+            &:nth-child(2) .cardText-first { font-size: 2.1rem; }
+            &:nth-child(3) .cardText-first { font-size: 1.8rem; }
+        }
+
+        /* Oyuncular bitip yapım ekibi başladığında ayraç */
+        & .personCard[data-type="Actor"] + .personCard:not([data-type="Actor"]) {
+            width: calc(8.6vw + 3.6rem);
+            margin-inline-start: 1.2rem;
+            padding-inline-start: 2.4rem;
+            border-inline-start: 3px solid var(--sn-pink);
+        }
+    }
+
+    /* Sahneler: aralıksız film şeridi */
+    & #scenesContent .cardBox {
+        margin-inline: 0 2px;
+    }
+
+    /* Benzer filmler: dev sözcük, üstüne yan yana asılmış afişler */
+    & #similarCollapsible {
+        margin-bottom: 0;
+        padding: 2rem 0 0;
+
+        & .sectionTitle {
+            margin: 0 0 -0.52em -0.04em;
+            font-size: 17vw;
+            line-height: 0.86;
+            color: var(--sn-sheet);
+        }
+
+        & .emby-scrollbuttons {
+            top: 2rem;
+        }
+
+        & .card {
+            width: 13.4vw;
+        }
+    }
+
+    /* Dar masaüstü penceresi */
+    @media (max-width: 68.75em) {
+        & .detailPagePrimaryContainer {
+            grid-template-rows: repeat(6, max-content) 1fr;
+        }
+
+        & .detailPagePrimaryContainer::before {
+            grid-row-end: 8;
+        }
+
+        & .detailImageContainer.hide-mobile {
+            grid-row-end: 8;
+        }
+
+        & .detailSectionContent {
+            grid-column-end: 5;
+        }
+
+        & .trackSelections {
+            grid-area: 7 / 1 / 8 / 5;
+            max-width: 24rem;
+            margin: 0 0 2.5rem;
+        }
+
+        & .itemDetailsGroup > :nth-child(4) { grid-column-end: 3; }
+        & .itemDetailsGroup > :nth-child(5) { grid-column: 3 / 4; }
+    }
+}
+
+/* 5 · MOBİL DÜZENİ: Jellyfin'in yapısı korunur -------------------------------- */
+.layout-mobile .itemDetailPage:has(.btnPlaystate:is([data-type="Movie"], [data-type="Series"], [data-type="Season"], [data-type="Episode"], [data-type="BoxSet"]), .detailImageContainer .cardImageIcon.person) {
+    & .detailPageWrapperContainer {
+        background: var(--sn-ink);
+    }
+
+    & .itemBackdrop::after {
+        content: "";
+        position: absolute;
+        inset: 40% 0 0;
+        background: linear-gradient(to top, #070618, rgba(7, 6, 24, 0));
+    }
+
+    & .detailRibbon {
+        background: none;
+    }
+
+    & .itemMiscInfo-primary {
+        margin-top: 0.7rem;
+    }
+
+    & .detailPagePrimaryContent {
+        padding-bottom: 1.5rem;
+        background: var(--sn-sheet);
+    }
+
+    & .tagline {
+        margin-top: 1.2rem;
+    }
+
+    & #castCollapsible .sectionTitle {
+        font-size: 4.5rem;
+        color: var(--sn-pink);
+    }
+
+    & #similarCollapsible .sectionTitle {
+        margin-bottom: -0.2em;
+        font-size: 24vw;
+        color: var(--sn-sheet);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        & .itemBackdrop {
+            animation: sn-dilim 900ms linear reverse both;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        & .itemBackdrop {
+            animation: none;
+        }
+    }
+}
+
+/* 6 · KİŞİ, KOLEKSİYON VE DİZİ EKLERİ ------------------------------------------ */
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer {
+    /* Kişi sayfası: afiş yerine dairesel portre */
+    & .cardScalable {
+        border-radius: 50%;
+    }
+
+    & .cardPadder {
+        padding-bottom: 100%;
+        border-radius: 50%;
+    }
+
+    & .cardImageContainer {
+        border-radius: 50%;
+        background-position: center 20%;
+    }
+}
+
+.layout-desktop .itemDetailPage:has(.detailImageContainer .cardImageIcon.person) {
+    & .detailPagePrimaryContainer {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) clamp(15rem, 31vw, 42rem);
+    }
+
+    & .detailImageContainer.hide-mobile {
+        grid-row-start: 1;
+        margin-top: 0;
+    }
+
+    & .nameContainer {
+        grid-column-end: 5;
+        min-height: clamp(12rem, 34vh, 26rem);
+    }
+
+    & .nameContainer h1 {
+        color: var(--sn-pink);
+    }
+}
+
+.layout-desktop .itemDetailPage {
+    & :is(.nextUpSection, .collectionItems, #listChildrenCollapsible):not(.hide) {
+        grid-column: 1 / -1;
+        position: relative;
+        margin: 0;
+        padding: 2rem 0 3rem;
+        background: var(--sn-ink);
+        box-shadow: 0 0 0 100vmax var(--sn-ink);
+        clip-path: inset(0 -100vmax);
+    }
+
+    & :is(.collectionItems, #listChildrenCollapsible) .sectionTitle {
+        margin: 0 0 -0.52em -0.04em;
+        font-family: var(--sn-display);
+        font-size: 17vw;
+        font-weight: 900;
+        line-height: 0.86;
+        color: var(--sn-sheet);
+    }
+
+    & :is(.collectionItems, #listChildrenCollapsible) :is(.sectionTitleContainer, .itemsContainer) {
+        padding-inline: 0;
+    }
+}
+
+/* 7 · HER SAYFADA ORTAK: zemin, üst menü, kart ----------------------------------- */
+:root {
+    & .backgroundContainer:not(.withBackdrop) {
+        background-color: var(--sn-ink);
+        background-image: none;
+    }
+
+    & header.MuiAppBar-root {
+        background-image: none;
+
+        & .MuiButton-text {
+            font-family: var(--sn-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        & .MuiButton-startIcon:has(svg) {
+            display: none;
+        }
+    }
+}
+
+:is(.homePage, .libraryPage:not(.itemDetailPage, [id="videoOsdPage"])) {
+    background: rgba(7, 6, 24, 0.9);         /* "Arka planlar" ayarı açıksa okunurluk için */
+    color: var(--sn-paper);
+
+    & .sectionTitle {
+        font-family: var(--sn-display);
+        font-size: 3rem;
+        font-weight: 900;
+        line-height: 0.95;
+        color: var(--sn-paper);
+    }
+
+    & .sectionTitleTextButton {
+        text-align: start;
+    }
+
+    & .cardText {
+        text-align: start !important;        /* Jellyfin ortalamayı !important ile veriyor */
+    }
+
+    & .cardText-first {
+        padding-top: 0.6rem;
+        font-family: var(--sn-display);
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1;
+        white-space: normal;
+    }
+
+    & .cardText-secondary {
+        color: var(--sn-mute);
+    }
+
+    & .itemProgressBar {
+        height: 6px;
+    }
+
+    & .itemProgressBarForeground {
+        background-color: var(--sn-pink);
+    }
+
+    /* Kişiler her yerde dairesel */
+    & .card[data-type="Person"] {
+        & .cardPadder {
+            padding-bottom: 100%;
+        }
+
+        & :is(.cardScalable, .cardPadder, .cardImageContainer, .cardOverlayContainer) {
+            border-radius: 50%;
+        }
+
+        & .cardImageContainer {
+            background-position: center 20%;
+        }
+
+        & .cardOverlayContainer {
+            background: none;
+        }
+
+        & .cardText {
+            text-align: center !important;
+        }
+    }
+}
+
+/* 8 · AFİŞ DUVARI: kütüphane, tür listesi, koleksiyon, filmografi ----------------- */
+.libraryPage .itemsContainer.vertical-wrap:has(> :is(.portraitCard, .overflowPortraitCard)) {
+    display: grid;
+    grid-template-columns: repeat(var(--sn-sutun, 4), minmax(0, 1fr));
+    column-gap: 1.1vw;
+    padding-bottom: 2rem;
+
+    & > .card {
+        width: auto;
+
+        & > .cardBox {
+            margin-inline: 0;
+        }
+    }
+
+    @media (max-width: 31.25em) { --sn-sutun: 2; column-gap: 1rem; }
+    @media (min-width: 62.5em) { --sn-sutun: 6; }
+    @media (min-width: 87.5em) { --sn-sutun: 8; }
+}
+
+/* Harf dizini afişlerin üstüne binmesin */
+.libraryPage .alphaPicker-fixed-right ~ .itemsContainer.vertical-wrap {
+    padding-inline-end: max(3.3%, 2.6rem);
+}
+
+/* Kütüphane araç çubuğu */
+header.MuiAppBar-root .MuiToolbar-root:has(.MuiChip-root) {
+    & .MuiTypography-h2 {
+        font-family: var(--sn-display);
+        font-size: 2.7rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    & .MuiChip-root {
+        border-radius: 0;
+        background: none;
+        font-family: var(--sn-display);
+        font-size: 2.7rem;
+        font-weight: 500;
+        color: var(--sn-pink);
+    }
+
+    & .MuiButton-contained {
+        border-radius: 0;
+        background: var(--sn-paper);
+        color: var(--sn-ink);
+    }
+}
+
+/* 9 · ANA SAYFA -------------------------------------------------------------------- */
+#homeTab {
+    /* Kütüphaneler: kutu yerine dev açılış yazısı */
+    & .verticalSection:has(.card[data-type="CollectionFolder"]) {
+        padding: 4.6rem 0 4.9rem;            /* çerçevenin alt-üst payıyla dengeli */
+
+        & .sectionTitleContainer,
+        & > .sectionTitle {
+            position: absolute;              /* etiket, adın ortalanmasını bozmasın */
+            top: 1.7rem;
+            margin: 0;
+        }
+
+        & .sectionTitle {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--sn-mute);
+        }
+
+        & .emby-scrollbuttons,
+        & .cardScalable {
+            display: none;
+        }
+
+        & .emby-scroller {
+            padding-block: 0;
+        }
+
+        & .itemsContainer {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1vw 4vw;
+        }
+
+        & .card {
+            width: auto;
+            max-width: 100%;
+            contain: none;
+        }
+
+        & .cardBox {
+            margin: 0;
+        }
+
+        & .cardText {
+            text-align: center !important;
+        }
+
+        & .cardText-first {
+            padding: 0;
+            overflow: visible;
+            font-size: clamp(2.6rem, 10vw, 15rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.015em;
+            text-wrap: balance;
+            translate: 0 0.1em;              /* büyük harfleri çerçevede dikey dengeler */
+        }
+
+        & .card:nth-child(even) .cardText-first {
+            color: var(--sn-violet);
+        }
+
+        /* Tek kütüphane varsa ad tabelanın ortasında büyür */
+        & .card:only-child .cardText-first {
+            font-size: clamp(3rem, 14vw, 21rem);
+        }
+
+        & .textActionButton {
+            overflow: visible;
+            white-space: normal;
+
+            &:hover {
+                color: var(--sn-pink);
+                text-decoration: none;
+            }
+        }
+    }
+
+    /* İzlemeye Devam Et: mor kâğıt üstünde aralıksız film şeridi */
+    & .verticalSection:has(.itemProgressBar) {
+        & .emby-scrollbuttons {
+            top: 2.4rem;
+        }
+
+        & .cardBox {
+            margin-inline: 0 3px;
+        }
+
+        & .cardText {
+            padding-inline-end: 1rem;
+        }
+
+        & .cardText-secondary {
+            color: #d3c5f2;
+        }
+
+        & .itemProgressBar {
+            background: rgba(7, 6, 24, 0.7);
+        }
+    }
+}
+
+.layout-desktop #homeTab [class*="section"] > .verticalSection:has(.sectionTitleTextButton):has(.overflowPortraitCard) {
+    /* Son eklenenler: dev başlık, üstüne yan yana asılmış afişler */
+    padding-top: 3.5rem;
+
+    & .sectionTitleContainer {
+        margin-bottom: -2.4vw;
+    }
+
+    & .sectionTitle {
+        font-size: 6.2vw;
+        line-height: 0.9;
+        color: var(--sn-violet);
+    }
+
+    & .emby-scrollbuttons {
+        top: 0.6rem;
+    }
+
+    & .card {
+        width: 13.4vw;
+    }
+}
+
+/* 10 · FAVORİLER VE ARAMA ------------------------------------------------------------ */
+.layout-desktop :is(#favoritesTab, .searchResults) {
+    & .verticalSection:not(.hide) {
+        padding-top: 1.6rem;
+    }
+
+    & .sectionTitle {
+        font-size: 7vw;
+        line-height: 0.86;
+        color: var(--sn-violet);
+    }
+
+    & .emby-scroller {
+        margin-top: -1.6vw;
+    }
+
+    & .verticalSection:nth-child(even) .sectionTitle {
+        color: var(--sn-pink);
+    }
+
+    & .overflowPortraitCard {
+        width: 12.4vw;
+    }
+}
+
+#searchPage {
+    & .searchFieldsInner {
+        max-width: none;
+    }
+
+    & .searchfields-icon {
+        display: none;
+    }
+
+    & .searchfields-txtSearch {
+        height: 1.12em;
+        padding: 0;
+        border: 0;
+        border-bottom: 4px solid var(--sn-paper);
+        border-radius: 0;
+        background: none;
+        font-family: var(--sn-display);
+        font-size: clamp(3.4rem, 9vw, 11rem);
+        font-weight: 900;
+        line-height: 1;
+        color: var(--sn-paper);
+
+        &:focus {
+            border-color: var(--sn-pink);
+        }
+
+        &::placeholder {
+            color: var(--sn-violet);
+            opacity: 1;
+        }
+    }
+}
+
+/* Öneriler: tipografik film dizini */
+.searchSuggestions {
+    text-align: start !important;            /* Jellyfin satır içi stille ortalıyor */
+}
+
+.searchSuggestionsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2.2rem;
+
+    & .emby-button.button-link {
+        margin: 0 !important;                /* satır içi stilde 1em 2em boşluk var */
+        padding: 0 !important;
+        font-family: var(--sn-display);
+        font-size: clamp(2rem, 3.6vw, 4.6rem);
+        font-weight: 700;
+        line-height: 1;
+        text-align: start;
+        color: var(--sn-paper);
+
+        &:hover {
+            color: var(--sn-pink);
+            text-decoration: none;
+        }
+    }
+}
+
+/* 11 · GİRİŞ VE KULLANICI AYARLARI ------------------------------------------------------ */
+#loginPage {
+    color: var(--sn-paper);
+
+    & :is(h1, .sectionTitle) {
+        margin: 0 0 2rem;
+        font-family: var(--sn-display);
+        font-size: clamp(3.4rem, 9vw, 11rem);
+        font-weight: 900;
+        line-height: 0.88;
+        color: var(--sn-pink);
+        text-wrap: balance;
+    }
+
+    & .cardText {
+        font-family: var(--sn-display);
+        font-size: 1.9rem;
+        font-weight: 700;
+    }
+
+    & :is(.cardPadder, .cardImage) {
+        border-radius: 50%;
+    }
+
+    & .raised {
+        border-radius: 0;
+    }
+}
+
+.userPreferencesPage {
+    & .username {
+        font-family: var(--sn-display);
+        font-weight: 900;
+        line-height: 1;
+        color: var(--sn-pink);
+    }
+
+    & .listItemBodyText {
+        font-family: var(--sn-display);
+        font-size: 1.9rem;
+        font-weight: 700;
+    }
+
+    & .listItemIcon {
+        color: var(--sn-pink);
+    }
+}
+
+/* Ekran dışındaki afişler çizilmez */
+.libraryPage .itemsContainer.vertical-wrap > :is(.portraitCard, .overflowPortraitCard) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 22rem;
+}
+
+/* 11b · HAZİNE: salon kararır, seçilen afişin altından altın ışık süzülür ------------------- */
+:is(.homePage, .libraryPage) .card:not(.personCard, [data-type="Person"], [data-type="CollectionFolder"]) .cardOverlayContainer {
+    /* Jellyfin'in siyah perdesi yerine yalnız düğmelerin altında ince bir gölge */
+    background: linear-gradient(to top, rgba(7, 6, 24, 0.8), rgba(7, 6, 24, 0) 30%);
+}
+
+@media (hover: hover) {
+    :is(.homePage, .libraryPage) .itemsContainer:has(> .card:hover) > .card:not(:hover) {
+        filter: brightness(0.3);
+    }
+
+    :is(.homePage, .libraryPage) .card:not(.personCard, [data-type="Person"], [data-type="CollectionFolder"]):hover {
+        position: relative;
+        z-index: 3;
+        contain: layout style;               /* ışık kartın dışına taşabilsin */
+        content-visibility: visible;
+
+        /* Ad ve yıl altının üstünde koyu okunur */
+        & .cardText {
+            position: relative;
+            overflow: visible;
+            color: #1d0d00;
+            text-shadow: 0 0 0.3rem #ffd257, 0 0 0.6rem #ffd257, 0 0 1rem #ffc62e;
+        }
+
+        & .cardScalable {
+            box-shadow: 0 0 0 2px #fff2b8, 0 0 1.4rem 0.35rem #ffc62e;
+
+            /* Afişin dört yanından taşan sıcak ışık */
+            &::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                inset: -1.1rem;
+                background: #ffb300;
+                filter: blur(1.3rem);
+            }
+
+            /* Işığın içinde ağır ağır dönen huzmeler */
+            &::after {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                inset: -3.4rem;
+                background: repeating-conic-gradient(from var(--sn-aci),
+                    rgba(255, 214, 92, 0) 0deg, rgba(255, 226, 130, 0.85) 5deg, rgba(255, 214, 92, 0) 11deg,
+                    rgba(255, 200, 60, 0.45) 17deg, rgba(255, 214, 92, 0) 24deg);
+                mask:
+                    linear-gradient(to right, transparent, #000 3.4rem calc(100% - 3.4rem), transparent),
+                    linear-gradient(to bottom, transparent, #000 3.4rem calc(100% - 3.4rem), transparent);
+                mask-composite: intersect;
+                pointer-events: none;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        :is(.homePage, .libraryPage) .itemsContainer > .card {
+            transition: filter 260ms ease-out;
+        }
+
+        :is(.homePage, .libraryPage) .card:not(.personCard, [data-type="Person"], [data-type="CollectionFolder"]) .cardScalable {
+            transition: scale 260ms ease-out;
+        }
+
+        :is(.homePage, .libraryPage) .card:not(.personCard, [data-type="Person"], [data-type="CollectionFolder"]):hover .cardScalable {
+            scale: 1.035;
+        }
+    }
+}
+
+/* 12 · MENÜLER: program broşürü, açık kâğıt üstünde koyu yazı -------------------------- */
+:is(.MuiMenu-paper, .MuiPopover-paper, .actionSheet) {
+    --jf-palette-text-primary: #070618;
+    --jf-palette-text-secondary: #45128a;
+    --jf-palette-text-icon: #45128a;
+    --jf-palette-action-active: #45128a;
+    --jf-palette-divider: rgba(7, 6, 24, 0.2);
+    --jf-palette-primary-main: #45128a;
+    --jf-palette-primary-mainChannel: 69 18 138;
+}
+
+:is(.MuiMenu-paper, .MuiPopover-paper).MuiPaper-root,
+.dialog.actionSheet {
+    border-radius: 0;
+    background: var(--sn-paper);
+    color: var(--sn-ink);
+    box-shadow: 0.7rem 0.7rem 0 var(--sn-pink);
+}
+
+.MuiMenu-paper :is(.MuiMenuItem-root, .MuiListItemText-primary),
+.MuiPopover-paper :is(.MuiListItemText-primary, .MuiAccordionSummary-content, .MuiTypography-root),
+.actionSheet :is(.actionSheetItemText, .actionSheetTitle) {
+    font-family: var(--sn-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.actionSheet {
+    & .actionSheetMenuItem {
+        color: var(--sn-ink);
+
+        &:is(:hover, :focus) {
+            background: var(--sn-pink);
+        }
+    }
+
+    & .actionSheetItemIcon {
+        color: var(--sn-sheet);
+    }
+}
+
+:is(.MuiMenuItem-root, .MuiMenu-paper .MuiListItemButton-root):hover {
+    background-color: var(--sn-pink);
+}
+
+/* Filtre menüsünün iç katmanları */
+.MuiPopover-paper .MuiAccordion-root {
+    background: none;
+    color: var(--sn-ink);
+}
+
+.MuiAvatar-colorDefault {
+    background-color: var(--sn-violet);
+    color: var(--sn-paper);
+}
+
+/* 13 · PENCERELER VE BİLDİRİMLER ------------------------------------------------------- */
+.dialog:not(.actionSheet, .dialog-fullscreen),
+.MuiDialog-paper.MuiPaper-root {
+    border-radius: 0;
+    background: var(--sn-sheet);
+    color: var(--sn-paper);
+}
+
+.dialogBackdropOpened {
+    background-color: #070618;
+    opacity: 0.8;
+}
+
+:is(.formDialogHeader, .formDialogFooter):not(.formDialogHeader-clear, .formDialogFooter-clear) {
+    border-radius: 0;
+    background: var(--sn-sheet);
+}
+
+:is(.formDialogHeaderTitle, .MuiDialogTitle-root) {
+    font-family: var(--sn-display);
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* Bildirimler film altyazısı gibi */
+.toastContainer {
+    inset-inline: 0;
+    align-items: center;
+    padding-bottom: 6vh;
+}
+
+.toast {
+    margin-inline: auto;
+    padding: 0 1rem;
+    background: none;
+    box-shadow: none;
+    font-size: clamp(1.5rem, 2.2vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    color: #ffe45c;
+    -webkit-text-stroke: 0.32rem #000;
+    paint-order: stroke fill;
+}
+
+/* 14 · FORMLAR: kutu yok, yalnız çizgi ---------------------------------------------------- */
+:is(.emby-input, .emby-textarea, .emby-select-withcolor):not(.searchfields-txtSearch, .detailTrackSelect) {
+    padding: 0.5rem 0;
+    border: 0;
+    border-bottom: 2px solid var(--sn-line);
+    border-radius: 0;
+    background-color: transparent;
+    font-size: 1.15rem;
+
+    &:focus {
+        border-color: var(--sn-pink) !important; /* Jellyfin seçim kutusunda !important kullanıyor */
+    }
+}
+
+:is(.selectLabel, .inputLabel, .inputLabelUnfocused, .textareaLabel) {
+    color: #d3c5f2;
+}
+
+.checkboxOutline {
+    border-radius: 0;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    border-color: var(--sn-pink);
+    background-color: var(--sn-pink);
+
+    & > .checkboxIcon-checked {
+        color: var(--sn-ink);
+    }
+}
+
+:is(.raised, .button-submit, .button-delete).emby-button {
+    border-radius: 0;
+    font-family: var(--sn-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.button-submit.emby-button {
+    background: var(--sn-paper);
+    color: var(--sn-ink);
+
+    &:is(:hover, :focus) {
+        background: var(--sn-pink);
+    }
+}
+
+.layout-desktop .userPreferencesPage .verticalSection:first-child > .sectionTitle {
+    margin-block: 1rem 2rem;
+    font-size: clamp(4rem, 8vw, 10rem);
+    line-height: 0.86;
+    color: var(--sn-pink);
+}
+
+/* 15 · YÜKLENİYOR: film başı geri sayımı ------------------------------------------------------ */
+.docspinner.mdlSpinnerActive {
+    width: 9rem;
+    height: 9rem;
+    margin: -4.5rem 0 0 -4.5rem;
+    border: 2px solid var(--sn-paper);
+    background:
+        linear-gradient(var(--sn-paper) 0 0) center / 100% 2px no-repeat,
+        linear-gradient(var(--sn-paper) 0 0) center / 2px 100% no-repeat,
+        var(--sn-ink);
+    overflow: hidden;
+    animation: none;
+
+    & > .mdl-spinner__layer {
+        display: none;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -30%;
+        background: conic-gradient(rgba(255, 119, 241, 0.65), rgba(255, 119, 241, 0) 35%);
+        animation: sn-kol 1s linear infinite;
+    }
+
+    &::after {
+        content: "3";
+        position: absolute;
+        inset: 0.8rem;
+        display: grid;
+        place-content: center;
+        border: 2px solid var(--sn-paper);
+        border-radius: 50%;
+        font-family: var(--sn-display);
+        font-size: 6rem;
+        font-weight: 900;
+        line-height: 1;
+        color: var(--sn-paper);
+        animation: sn-sayim 3s step-end infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before, &::after { animation-duration: 6s, 6s; }
+    }
+}
+
+/* 16 · OYNATICI ---------------------------------------------------------------------------------- */
+.osdHeader .pageTitle,
+.videoOsd-appBar .MuiTypography-root,
+#videoOsdPage .osdTitle {
+    font-family: var(--sn-display);
+    font-size: clamp(1.8rem, 3vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--sn-paper);
+}
+
+#videoOsdPage {
+    & :is(.osdTimeText, .endsAtText) {
+        font-family: var(--sn-display);
+        font-size: 1.6rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    & .btnPause {
+        border-radius: 0;
+        background: var(--sn-paper);
+        color: var(--sn-ink);
+    }
+}
+
+.mdl-slider-background-lower {
+    background-color: var(--sn-pink);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    width: 0.5em;
+    border-radius: 0;
+    background: var(--sn-pink);
+}
+
+.nowPlayingBar .nowPlayingBarText {
+    font-family: var(--sn-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* 17 · YAN MENÜ (mobil) ------------------------------------------------------------------------ */
+.MuiDrawer-paper {
+    & .MuiListItemText-primary {
+        font-family: var(--sn-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    & .MuiListItemButton-root.Mui-selected {
+        background-color: var(--sn-sheet);
+    }
+}
+
+/* 18 · SİNEMA BİNASI ------------------------------------------------------------------------------------ */
+
+@keyframes sn-ampul {
+    0%, 49.9% { opacity: 1; }
+    50%, 100% { opacity: 0.18; }
+}
+
+@keyframes sn-perde {
+    from { transform: scaleX(1); }
+}
+
+@keyframes sn-son {
+    from { transform: scale(0.12); opacity: 0; }
+}
+
+/* Tabela: ana sayfadaki adın çevresinde sırayla yanan ampuller */
+#homeTab .verticalSection:has(.card[data-type="CollectionFolder"]) {
+    --sn-en: 5%;                             /* iki ampullük adım */
+    --sn-boy: 20%;
+    position: relative;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0.3rem 1rem 0.9rem;
+        background:
+            var(--sn-ampul-x) 0 0 / var(--sn-en) 1.2rem repeat-x,
+            var(--sn-ampul-x) 0 100% / var(--sn-en) 1.2rem repeat-x,
+            var(--sn-ampul-y) 0 0 / 1.2rem var(--sn-boy) repeat-y,
+            var(--sn-ampul-y) 100% 0 / 1.2rem var(--sn-boy) repeat-y;
+        pointer-events: none;
+    }
+
+    &::before {
+        --sn-ampul-x: radial-gradient(circle at 25% 50%, #fff6d6 0.16rem, #ffc62e 0.24rem, rgba(255, 179, 0, 0.35) 0.3rem, transparent 0.58rem);
+        --sn-ampul-y: radial-gradient(circle at 50% 25%, #fff6d6 0.16rem, #ffc62e 0.24rem, rgba(255, 179, 0, 0.35) 0.3rem, transparent 0.58rem);
+    }
+
+    &::after {
+        --sn-ampul-x: radial-gradient(circle at 75% 50%, #fff6d6 0.16rem, #ffc62e 0.24rem, rgba(255, 179, 0, 0.35) 0.3rem, transparent 0.58rem);
+        --sn-ampul-y: radial-gradient(circle at 50% 75%, #fff6d6 0.16rem, #ffc62e 0.24rem, rgba(255, 179, 0, 0.35) 0.3rem, transparent 0.58rem);
+    }
+
+    @media (max-width: 50em) {
+        --sn-en: 12.5%;
+        --sn-boy: 0;                         /* dar ekranda yalnız üst ve alt sıra */
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &::before,
+        &::after {
+            animation: sn-ampul 1.6s linear infinite;
+        }
+
+        &::after {
+            animation-delay: -0.8s;
+        }
+    }
+}
+
+/* Film şeridi: İzlemeye Devam Et bandının üst ve altında perforasyon */
+#homeTab .verticalSection:has(.itemProgressBar) {
+    --sn-delik: linear-gradient(to right, var(--sn-ink) 1.15rem, transparent 0);
+    padding-block: 3.2rem 2.6rem;
+    background:
+        var(--sn-delik) 0.6rem 0.7rem / 2.3rem 0.85rem repeat-x,
+        var(--sn-delik) 0.6rem calc(100% - 0.7rem) / 2.3rem 0.85rem repeat-x,
+        var(--sn-sheet);
+}
+
+/* Zımbalanmış bilet: izlenen filmin afişinde delik */
+.playedIndicator {
+    background: var(--sn-ink);
+    box-shadow: inset 0 0.15rem 0.25rem #000, 0 0 0 1px rgba(243, 239, 252, 0.45);
+    color: var(--sn-gold);
+
+    & > svg {
+        fill: var(--sn-gold);
+    }
+}
+
+/* Projektör: seçilen oyuncunun üstüne yukarıdan ışık konisi iner */
+@media (hover: hover) {
+    .layout-desktop #castContent .personCard:hover {
+        position: relative;
+        z-index: 3;
+        contain: layout style;
+
+        & .cardScalable {
+            overflow: visible;
+
+            &::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                inset: -17rem 0 50%;
+                background: linear-gradient(to bottom, rgba(255, 241, 205, 0.05), rgba(255, 241, 205, 0.8));
+                clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+                pointer-events: none;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .layout-desktop #castContent .personCard:hover .cardScalable::before {
+            animation: sn-dogus 260ms steps(3);
+        }
+    }
+}
+
+/* SON: film sayfasının kapanış kartı */
+.itemDetailPage:has(.btnPlaystate[data-type="Movie"]) .detailPageSecondaryContainer::after {
+    content: var(--sn-yazi-son) / "";
+    display: block;
+    padding: 3vw 0 1vw;
+    font-family: var(--sn-display);
+    font-size: 30vw;
+    font-weight: 900;
+    line-height: 0.8;
+    text-align: center;
+    color: var(--sn-paper);
+
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: view()) {
+            animation: sn-son linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 95%;
+        }
+    }
+}
+
+/* Perde: giriş sayfasında kıvrımlarıyla iki yana toplanır */
+#loginPage {
+    overflow-x: clip;
+
+    &::before,
+    &::after {
+        content: "";
+        position: fixed;
+        z-index: 1;
+        inset-block: 0;
+        width: 50.2vw;
+        background: repeating-linear-gradient(to right, #1c0a3d 0, #5a1fae 2.2vw, #6a2fc4 3vw, #45128a 4.4vw, #1c0a3d 6.27vw);
+        box-shadow: 0 0 3rem #000;
+        transform: scaleX(0.3);
+        pointer-events: none;
+    }
+
+    &::before {
+        left: 0;
+        transform-origin: 0 0;
+    }
+
+    &::after {
+        right: 0;
+        transform-origin: 100% 0;
+    }
+
+    @media (max-width: 50em) {
+        &::before,
+        &::after {
+            transform: scaleX(0.12);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &::before,
+        &::after {
+            animation: sn-perde 1800ms cubic-bezier(0.7, 0, 0.2, 1) 250ms backwards;
+        }
+    }
+}
+
+/* 19 · YENİ ODALAR ---------------------------------------------------------------------------------------- */
+
+@keyframes sn-silme {
+    from { clip-path: polygon(0 0, 0 0, -60% 100%, -60% 100%); }
+    to { clip-path: polygon(0 0, 160% 0, 100% 100%, -60% 100%); }
+}
+
+@keyframes sn-yildiz {
+    to { rotate: 144deg; }
+}
+
+@keyframes sn-ara {
+    from { opacity: 0; transform: scaleY(2.4); }
+}
+
+/* Klaket: Oynat düğmesinin üstündeki çizgili kol, üzerine gelince kapanır */
+.layout-desktop .itemDetailPage .mainDetailButtons .btnPlay {
+    position: relative;
+    overflow: visible;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: auto 0 100%;
+        height: 0.95rem;
+        background: repeating-linear-gradient(115deg, var(--sn-paper) 0 0.9rem, var(--sn-ink) 0.9rem 1.8rem);
+        box-shadow: inset 0 0 0 2px var(--sn-paper);
+        transform: rotate(-11deg);
+        transform-origin: 0 100%;
+        pointer-events: none;
+    }
+
+    &:is(:hover, :focus-visible)::before {
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        &::before {
+            transition: transform 170ms cubic-bezier(0.5, 0, 0.9, 0.4);
+        }
+    }
+}
+
+/* Yıldız: kişi sayfasında portrenin arkasında, kaydırdıkça döner */
+.layout-desktop .itemDetailPage .detailImageContainer .cardScalable:has(.cardImageIcon.person) {
+    overflow: visible;
+
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -13%;
+        background: var(--sn-gold);
+        clip-path: polygon(50% 0, 61.8% 33.8%, 97.6% 34.5%, 69% 56.2%, 79.4% 90.5%, 50% 70%, 20.6% 90.5%, 31% 56.2%, 2.4% 34.5%, 38.2% 33.8%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: scroll()) {
+            &::before {
+                animation: sn-yildiz linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 100vh;
+            }
+        }
+    }
+}
+
+/* ARA: film duraklayınca harflerin içinde karenin negatifi görünür */
+#videoOsdPage:has(.btnPause .material-icons.play_arrow)::before {
+    content: var(--sn-yazi-ara);
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    font-family: var(--sn-display);
+    font-size: 34vw;
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: sn-ara 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 900ms backwards;
+    }
+}
+
+/* Silme: yeni sayfa çapraz bir kesmeyle gelir */
+@media (prefers-reduced-motion: no-preference) {
+    .mainAnimatedPage:not(.hide, [id="loginPage"], [id="videoOsdPage"]) {
+        animation: sn-silme 460ms cubic-bezier(0.6, 0, 0.2, 1);
+    }
+}
+
+/* 20 · KARANLIK ODA ------------------------------------------------------------------------------------------ */
+
+@keyframes sn-banyo {
+    0% { filter: grayscale(1) brightness(3.4) contrast(0.15); }
+    45% { filter: grayscale(1) brightness(1.5) contrast(0.6); }
+    75% { filter: grayscale(1) brightness(1) contrast(1.15); }
+    100% { filter: none; }
+}
+
+@keyframes sn-netlik {
+    0% { filter: blur(0.16em); }
+    55% { filter: blur(0); }
+    72% { filter: blur(0.045em); }
+    100% { filter: blur(0); }
+}
+
+@keyframes sn-pan {
+    from { transform: translateX(24vw); }
+    to { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Banyo: film afişi boş kâğıttan yavaşça belirir; kişi portrelerinde yok */
+    .itemDetailPage .detailImageContainer .cardScalable:not(:has(.cardImageIcon.person)) .cardImageContainer {
+        animation: sn-banyo 1900ms ease-out 200ms backwards;
+    }
+
+    /* Netlik: arama yazısı odağı bulur */
+    #searchPage .searchfields-txtSearch {
+        animation: sn-netlik 900ms ease-in-out;
+    }
+
+    /* Pan: dev başlıklar kamera kaymasıyla kadraja girer */
+    @supports (animation-timeline: view()) {
+        .layout-desktop .itemDetailPage :is(#similarCollapsible, #listChildrenCollapsible, .collectionItems) .sectionTitle,
+        .layout-desktop #homeTab .verticalSection:has(.overflowPortraitCard) .sectionTitle {
+            animation: sn-pan linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 42%;
+        }
+    }
+}
+
+/* Işıklı masa: favoriler arkadan aydınlatılan yüzeyde çerçeveli dia gibi durur */
+#favoritesTab {
+    & .emby-scroller {
+        background: #ece5ff;
+        box-shadow: inset 0 0 3rem #fff, 0 0 2.5rem rgba(214, 196, 255, 0.3);
+    }
+
+    & .cardText-first {
+        color: var(--sn-ink);
+    }
+
+    & .cardText-secondary {
+        color: var(--sn-sheet);
+    }
+
+    & .card:not([data-type="Person"]) .cardBox {
+        border: solid #fff;
+        border-width: 0.8rem 0.8rem 0.6rem;
+        border-radius: 0.35rem;
+        background: #fff;
+        box-shadow: 0 0.15rem 0.6rem rgba(28, 10, 61, 0.4);
+    }
+}
+
+/* Yönetmen koltuğu: ad koltuğun sırtlığında, altında çapraz ayaklar */
+.layout-desktop #castContent .personCard[data-type="Director"] {
+    & .cardBox {
+        &::after {
+            content: "";
+            display: block;
+            box-sizing: border-box;
+            height: 4rem;
+            margin-top: 0.5rem;
+            border-block: 5px solid var(--sn-paper);
+            background:
+                linear-gradient(to top right, transparent calc(50% - 2.5px), var(--sn-paper) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2.5px)),
+                linear-gradient(to top left, transparent calc(50% - 2.5px), var(--sn-paper) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2.5px));
+        }
+    }
+
+    & .cardText-first {
+        margin-top: 0.7rem;
+        padding: 0.55rem 0.3rem;
+        border-inline: 5px solid var(--sn-paper);
+        background: var(--sn-pink);
+        color: var(--sn-ink);
+        text-shadow: none;
+        white-space: normal;
+    }
+}
+
+/* Kurgu masası: zaman çizgisi film kareleri, imleç kesim çizgisi */
+#videoOsdPage {
+    & .osdPositionSlider ~ .mdl-slider-background-flex-container .mdl-slider-background-flex {
+        height: 1rem;
+        margin-top: -0.5rem;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(to right, transparent 0 1.5rem, #000 1.5rem calc(1.5rem + 2px));
+        }
+    }
+
+    & .osdPositionSlider::-webkit-slider-thumb {
+        width: 0.3em;
+        height: 1.9em;
+        background: var(--sn-paper);
+    }
+
+    & .sliderBubble {
+        padding: 1.1rem 0.5rem;
+        border-radius: 2px;
+        background:
+            linear-gradient(to right, var(--sn-paper) 0.6rem, transparent 0) 0.35rem 0.3rem / 1.2rem 0.45rem repeat-x,
+            linear-gradient(to right, var(--sn-paper) 0.6rem, transparent 0) 0.35rem calc(100% - 0.3rem) / 1.2rem 0.45rem repeat-x,
+            #000;
+    }
+
+    & .sliderBubbleText {
+        font-family: var(--sn-display);
+        font-size: 1.7rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+/* 21 · KULİS ----------------------------------------------------------------------------------------------- */
+
+@property --sn-yanan {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 360deg;
+}
+
+@keyframes sn-ampul-yak {
+    from { --sn-yanan: 0deg; }
+}
+
+/* Kulis aynası: portrenin çevresinde sönük ampuller, üzerine gelince sırayla yanar */
+:is(.homePage, .libraryPage) .card:is(.personCard, [data-type="Person"]) .cardScalable {
+    overflow: visible;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: -0.42rem;
+        border: 0.3rem dotted rgba(255, 214, 120, 0.3);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+}
+
+@media (hover: hover) {
+    :is(.homePage, .libraryPage) .card:is(.personCard, [data-type="Person"]):hover {
+        z-index: 3;
+        contain: layout style;
+
+        & .cardScalable::after {
+            inset: -0.62rem;
+            border: 0.44rem dotted #ffe7a3;
+            filter: drop-shadow(0 0 0.35rem #ffb300);
+            mask: conic-gradient(#000 var(--sn-yanan), transparent 0);
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        :is(.homePage, .libraryPage) .card:is(.personCard, [data-type="Person"]):hover .cardScalable::after {
+            animation: sn-ampul-yak 520ms linear;
+        }
+    }
+}
+
+/* Kişi sayfası: büyük aynanın ampulleri sayfa açılınca birer birer yanar */
+.layout-desktop .itemDetailPage .detailImageContainer .cardScalable:has(.cardImageIcon.person)::after {
+    content: "";
+    position: absolute;
+    inset: -0.6rem;
+    border: 1.2rem dotted #ffe7a3;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 0.7rem #ffb300);
+    mask: conic-gradient(#000 var(--sn-yanan), transparent 0);
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: sn-ampul-yak 1500ms linear 300ms backwards;
+    }
+}
+
+/* Fitil: altın çizgi afişin kenarını bir kez dolaşır, tamamlanınca hazine ışığı parlar */
+@keyframes sn-fitil {
+    from { --sn-yanan: 0deg; opacity: 1; }
+    to { --sn-yanan: 360deg; opacity: 1; }
+}
+
+@keyframes sn-parla {
+    from { box-shadow: none; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.homePage, .libraryPage) .card:not(.personCard, [data-type="Person"], [data-type="CollectionFolder"]):hover .cardScalable {
+        animation: sn-parla 260ms ease-out 420ms backwards;
+
+        &::before {
+            animation: sn-dogus 320ms ease-out 420ms backwards;
+        }
+
+        &::after {
+            animation: sn-dogus 700ms ease-out 480ms backwards, sn-huzme 40s linear infinite;
+        }
+
+        & > .cardPadder {
+            position: relative;
+            z-index: 1;
+            background: none;                /* üste çıkan dolgu afişi karartmasın */
+            pointer-events: none;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: -2px;
+                border: 3px solid #fff2b8;
+                border-radius: 2px;
+                filter: drop-shadow(0 0 0.3rem #ffb300);
+                mask: conic-gradient(#000 var(--sn-yanan), transparent 0);
+                opacity: 0;
+                animation: sn-fitil 460ms linear;
+            }
+        }
+    }
+}
+
+/* 22 · FUAYE ----------------------------------------------------------------------------------------------- */
+
+/* Sessiz film kartı: SON yazısı kademeli köşeli altın çerçevenin içinde */
+.itemDetailPage:has(.btnPlaystate[data-type="Movie"]) .detailPageSecondaryContainer::after {
+    width: fit-content;
+    margin: 6vw auto 4vw;
+    padding: 0.5vw 7vw 1vw;
+    font-size: clamp(7rem, 21vw, 60vh);      /* çerçeve menünün altına bütün sığar */
+    border: 5vw solid transparent;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23ffc62e'%3E%3Cpath stroke-width='3' d='M34 2H106V12H118V22H128V34H138V106H128V118H118V128H106V138H34V128H22V118H12V106H2V34H12V22H22V12H34Z'/%3E%3Cpath stroke-width='1' d='M44 12H96M44 128H96M12 44V96M128 44V96'/%3E%3Cpath stroke-width='1.500' d='M22 34H34V22M34 34 46 46M106 22V34H118M106 34 94 46M22 106H34V118M34 106 46 94M118 106H106V118M106 106 94 94'/%3E%3C/svg%3E") 48 / 5vw;
+}
+
+/* Kadife halat: oyuncularla sonraki bölümün arasında */
+.itemDetailPage #castCollapsible::after {
+    content: "";
+    display: block;
+    grid-column: 1 / -1;
+    height: 6rem;
+    margin-top: 3rem;
+    margin-inline-start: -3.3vw;             /* sayfa payını aşıp ekranın kenarından başlar */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='96' fill='none'%3E%3Cpath stroke='%235c0f52' stroke-width='13' d='M160 25Q222 72 322 72M160 25Q98 72-2 72'/%3E%3Cpath stroke='%23b52a9b' stroke-width='7' d='M160 23Q222 70 322 70M160 23Q98 70-2 70'/%3E%3Cpath stroke='%23ff9cf4' stroke-width='1.5' d='M160 21Q222 68 322 68M160 21Q98 68-2 68'/%3E%3Cpath fill='%23c98a12' d='M156 16h8v72h-8z'/%3E%3Cpath fill='%23ffe08a' d='M157.500 16h2.500v72h-2.500z'/%3E%3Cpath fill='%23c98a12' d='M138 94q0-8 22-8t22 8z'/%3E%3Cpath fill='%23ffe08a' d='M144 90q4-3 14-3v1.500q-9 0-14 1.500z'/%3E%3Ccircle cx='160' cy='11' r='8' fill='%23ffc62e'/%3E%3Ccircle cx='157.500' cy='8.500' r='2.500' fill='%23fff6d6'/%3E%3Cpath fill='%23ffc62e' d='M150 21h20v6h-20z'/%3E%3C/svg%3E") 0 100% / 20rem 6rem round no-repeat;
+}
+
+/* Yelpaze frizi: sayfaların bittiği yerde altın bir zemin süsü */
+:is(.homePage, .libraryPage:not(.itemDetailPage, [id="videoOsdPage"], [id="loginPage"]))::after,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailPageSecondaryContainer::after,
+.itemDetailPage:has(.btnPlaystate[data-type="BoxSet"]) .detailPageSecondaryContainer::after {
+    content: "";
+    display: block;
+    height: 4rem;
+    margin-top: 5rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64' fill='none' stroke='%23ffc62e' stroke-width='1.6'%3E%3Cpath d='M4 60a56 56 0 0 1 112 0M18 60a42 42 0 0 1 84 0M46 60a14 14 0 0 1 28 0M60 46V18M50.100 50.100 30.300 30.300M69.900 50.100 89.700 30.300M47.060 54.640 21.200 43.930M72.940 54.640 98.800 43.930M54.640 47.060 43.930 21.200M65.360 47.060 76.070 21.200'/%3E%3Cpath stroke-width='3' d='M0 62H120'/%3E%3Ccircle cx='60' cy='58' r='4' fill='%23ffc62e' stroke='none'/%3E%3Ccircle cx='0' cy='14' r='2.500' fill='%23ffc62e' stroke='none'/%3E%3Ccircle cx='120' cy='14' r='2.500' fill='%23ffc62e' stroke='none'/%3E%3C/svg%3E") 50% 100% / 7.5rem 4rem round no-repeat;
+    opacity: 0.7;
+}
+
+/* Ayrıntı sayfalarında friz sayfa payını aşıp ekranın kenarından başlar */
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailPageSecondaryContainer::after,
+.itemDetailPage:has(.btnPlaystate[data-type="BoxSet"]) .detailPageSecondaryContainer::after {
+    margin-inline-start: -3.3vw;
+}
+
+/* 23 · GALA ------------------------------------------------------------------------------------------------ */
+
+/* Afiş vitrini: pirinç çerçeve ve üstünde ışıklı harf panosu; afişin üstüne hiçbir şey binmez */
+.layout-desktop .itemDetailPage:has(.btnPlaystate[data-type="Movie"]) {
+    & .detailImageContainer.hide-mobile .cardScalable {
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -4.7rem -0.9rem -0.9rem;
+            border: 0.3rem solid;
+            border-image: linear-gradient(135deg, #ffe9a8, #b97a0c 22%, #ffd565 45%, #94600a 70%, #ffe08a) 1;
+            background: #0d0a26;
+            box-shadow: 0 1.8rem 3rem -0.8rem rgba(2, 1, 12, 0.85);
+        }
+
+        &::after {
+            content: var(--sn-yazi-izlenmedi) / "";
+            position: absolute;
+            inset: auto 0 calc(100% + 0.7rem);
+            height: 3.1rem;
+            background: radial-gradient(#fffbe9, #ffe9ae);
+            box-shadow: 0 0 1.6rem rgba(255, 220, 130, 0.45);
+            font-family: var(--sn-display);
+            font-size: clamp(1.1rem, 1.9vw, 2.3rem);
+            font-weight: 900;
+            line-height: 3.2rem;
+            letter-spacing: 0.09em;
+            text-align: center;
+            white-space: nowrap;
+            color: var(--sn-ink);
+        }
+    }
+
+    /* İzlenmiş filmde pano değişir */
+    &:has(.btnPlaystate.playstatebutton-played) .detailImageContainer.hide-mobile .cardScalable::after {
+        content: var(--sn-yazi-izlendi) / "";
+    }
+}
+
+/* Film makarası: İzlemeye Devam Et başlığının yanında, sayfa kaydıkça döner */
+#homeTab .verticalSection:has(.itemProgressBar) .sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+
+    &::after {
+        content: "";
+        flex: none;
+        width: 1.5em;
+        height: 1.5em;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23f3effc' fill-rule='evenodd' d='M99 50a49 49 0 1 0-98 0a49 49 0 1 0 98 0M63.0 23.0a13 13 0 1 0-26 0a13 13 0 1 0 26 0M88.7 41.7a13 13 0 1 0-26 0a13 13 0 1 0 26 0M78.9 71.8a13 13 0 1 0-26 0a13 13 0 1 0 26 0M47.1 71.8a13 13 0 1 0-26 0a13 13 0 1 0 26 0M37.3 41.7a13 13 0 1 0-26 0a13 13 0 1 0 26 0M55 50a5 5 0 1 0-10 0a5 5 0 1 0 10 0'/%3E%3Ccircle cx='50' cy='50' r='46' fill='none' stroke='%2345128a' stroke-width='1.500'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: scroll()) {
+            &::after {
+                animation: sn-kol linear both;
+                animation-timeline: scroll(root);
+            }
+        }
+    }
+}
+
+/* Yer gösterici: arama önerilerinde fener yalnız seçilen filmin adına tutulur */
+@media (hover: hover) {
+    .searchSuggestionsList {
+        & .emby-button.button-link:hover {
+            position: relative;
+            z-index: 1;
+            overflow: visible;
+            color: #fff6d6;
+
+            &::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                inset: -1.6rem -3rem;
+                background: radial-gradient(closest-side, rgba(255, 222, 140, 0.62), rgba(255, 205, 100, 0.3) 62%, transparent);
+                pointer-events: none;
+            }
+        }
+
+        &:has(.button-link:hover) .button-link:not(:hover) {
+            opacity: 0.3;
+        }
+    }
+}
+
+/* Gala: sinemanın adına gelince bütün ampuller birden yanar */
+#homeTab .verticalSection:has(.card[data-type="CollectionFolder"]):has(.textActionButton:is(:hover, :focus-visible)) {
+    &::before,
+    &::after {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* 24 · GİŞE ------------------------------------------------------------------------------------------------ */
+
+@keyframes sn-muhur {
+    from { scale: 2.2; opacity: 0; }
+}
+
+@keyframes sn-ilerle {
+    to { transform: scaleX(1); }
+}
+
+.layout-desktop .itemDetailPage:has(.btnPlaystate[data-type="Movie"]) {
+    /* Koparılan bilet: izlenen filmde barkodlu parça yok, alt kenar tırtıklı */
+    &:has(.btnPlaystate.playstatebutton-played) .trackSelections {
+        padding-bottom: 1.6rem;
+        mask:
+            linear-gradient(#000 0 0) top / 100% calc(100% - 0.55rem) no-repeat,
+            conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 1.1rem 0.56rem round no-repeat;
+
+        &::after {
+            content: none;
+        }
+    }
+
+    /* Mühür: favori filmin biletine basılır */
+    &:has(.btnUserRating[data-isfavorite="true"]) .trackSelections {
+        &::before {
+            content: var(--sn-yazi-favori) / "";
+            position: absolute;
+            z-index: 1;
+            right: 1.6rem;
+            bottom: 0.75rem;
+            padding: 0.25rem 0.8rem 0.15rem;
+            border: 3px double #c2158f;
+            outline: 2px solid #c2158f;
+            outline-offset: 2px;
+            background: rgba(243, 239, 252, 0.88);
+            font-family: var(--sn-display);
+            font-size: 1.9rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: 0.08em;
+            color: #c2158f;
+            rotate: -7deg;
+            pointer-events: none;
+
+            @media (prefers-reduced-motion: no-preference) {
+                animation: sn-muhur 240ms cubic-bezier(0.5, 0, 1, 0.6);
+            }
+        }
+    }
+
+    &:has(.btnPlaystate.playstatebutton-played):has(.btnUserRating[data-isfavorite="true"]) .trackSelections {
+        padding-bottom: 5rem;
+
+        &::before {
+            bottom: 1.5rem;
+        }
+    }
+}
+
+/* Gişe düğmesi: Hepsini Oynat, iki yanı çentikli bilet */
+header.MuiAppBar-root .MuiToolbar-root:has(.MuiChip-root) .MuiButtonGroup-contained {
+    border-radius: 0;
+    box-shadow: none;
+    mask:
+        radial-gradient(circle at 0 50%, transparent 0.42rem, #000 0.46rem) left / 51% 100% no-repeat,
+        radial-gradient(circle at 100% 50%, transparent 0.42rem, #000 0.46rem) right / 51% 100% no-repeat;
+
+    & .MuiButton-contained:hover {
+        background: var(--sn-gold);
+    }
+}
+
+/* Mercek: harf dizininde imlecin altındaki harf büyür */
+@media (hover: hover) {
+    /* Kutu sola doğru görünmeden genişler: büyüyen harf kırpılmaz, altındaki afiş tıklanabilir kalır */
+    .alphaPicker-fixed-right .MuiPaper-root {
+        margin-inline-start: -3rem;
+        padding-inline-start: 3rem;
+        background-clip: content-box;
+        pointer-events: none;
+    }
+
+    .alphaPicker-fixed-right .MuiToggleButton-root {
+        pointer-events: auto;
+        transform-origin: 100% 50%;
+
+        &:hover {
+            z-index: 1;
+            background: none;
+            color: var(--sn-gold);
+            transform: scale(2.6);
+        }
+
+        &:hover + .MuiToggleButton-root,
+        &:has(+ .MuiToggleButton-root:hover) {
+            transform: scale(1.6);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: transform 140ms ease-out;
+        }
+    }
+}
+
+/* Film çizgisi: sayfanın neresinde olduğunu üst menünün altında gösterir */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        header.MuiAppBar-root::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 3px;
+            background: var(--sn-gold);
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+            animation: sn-ilerle linear both;
+            animation-timeline: scroll(root);
+            pointer-events: none;
+        }
+    }
+}
+
+/* Harf panosu: ayarlar menüsü oluklu siyah keçe üstünde */
+#myPreferencesMenuPage .readOnlyContent {
+    margin-block: 2rem !important;           /* satır içi stilde margin var */
+    padding: 1.5rem 2rem 2rem;
+    box-sizing: border-box;
+    border: 0.35rem solid;
+    border-image: linear-gradient(135deg, #ffe9a8, #b97a0c 22%, #ffd565 45%, #94600a 70%, #ffe08a) 1;
+    background: repeating-linear-gradient(#17132f 0 0.55rem, #0a0819 0.55rem 0.7rem);
+
+    & .verticalSection {
+        margin-bottom: 0;
+    }
+
+    & .listItem-border {
+        border: 0;
+
+        &:hover .listItemBodyText {
+            color: var(--sn-gold);
+        }
+    }
+}
+
+/* Sahne şeridi: bölümler delikli film üstünde, delikler karelerle birlikte kayar */
+.itemDetailPage #scenesContent {
+    --sn-delik: linear-gradient(to right, #cfc3ee 0.95rem, transparent 0);
+    width: max-content;
+    min-width: 100%;
+    padding-block: 1.9rem;
+    background:
+        var(--sn-delik) 0.5rem 0.55rem / 1.9rem 0.75rem repeat-x,
+        var(--sn-delik) 0.5rem calc(100% - 0.55rem) / 1.9rem 0.75rem repeat-x,
+        #000;
+}
+
+::selection {
+    background: var(--sn-gold);
+    color: var(--sn-ink);
+}

@@ -1,4 +1,4 @@
-# Sinematek
+# Sinematheque
 
 [Türkçe](README.tr.md)
 
@@ -35,7 +35,7 @@ The films and people in the screenshots are made up.
 4. Paste this as the first line and save:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/oezcelik55/jellyfin-sinematek@v1.0.0/sinematek.css");
+@import url("https://cdn.jsdelivr.net/gh/oezcelik55/jellyfin-sinematheque@v1.0.0/sinematek.css");
 ```
 
 5. Reload the page with Ctrl+Shift+R.

@@ -22,8 +22,8 @@ Actors sit in front of dressing room mirrors. Chapters are frames on a film stri
 
 |||
 |-|-|
-|!\[Library](screenshots/library.jpg)|!\[Actor page](screenshots/person.jpg)|
-|!\[Search](screenshots/search.jpg)|!\[End card](screenshots/end.jpg)|
+|![Library](screenshots/library.jpg)|![Actor page](screenshots/person.jpg)|
+|![Search](screenshots/search.jpg)|![End card](screenshots/end.jpg)|
 
 The films and people in the screenshots are made up.
 

@@ -16,7 +16,7 @@ Film arşivimin klasör gibi görünmesinden sıkılmıştım. Ufak tefek deği�
 4. En üste şunu yapıştırıp kaydet:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/oezcelik55/jellyfin-sinematheque@v1.0.0/sinematek.css");
+@import url("https://cdn.jsdelivr.net/gh/oezcelik55/jellyfin-sinematheque@v1.1.0/sinematek.css");
 ```
 
 5. Sayfayı Ctrl+Shift+R ile yenile.
@@ -34,10 +34,15 @@ Tabeladaki yazıları beğenmezsen import satırının altına şunu ekleyip tı
     --sn-yazi-favori: "FAVORİ";
     --sn-yazi-ara: "ARA";
     --sn-yazi-son: "SON";
+    --sn-yazi-sinema: "SENİN SİNEMAN";
 }
 ```
 
-İlk ikisi 16 harfi geçmesin, panoya sığmıyor. Renkler de aynı yolla değişiyor: `--sn-gold`, `--sn-pink`, `--sn-sheet`, `--sn-ink`.
+Sonuncusu ekran koruyucudaki isim. İlk ikisi 16 harfi geçmesin, panoya sığmıyor. Renkler de aynı yolla değişiyor: `--sn-gold`, `--sn-pink`, `--sn-sheet`, `--sn-ink`.
+
+## Ekran koruyucu
+
+Kullanıcı ayarlarında Görünüm'e girip ekran koruyucuyu **Logo Ekran Koruyucu** yap. Düz Jellyfin logosunun yerine, sen uzaklaşınca kapanan bir perde geliyor. Fareyi oynatınca kayboluyor. Ayar tarayıcıya özel.
 
 ## Bilmen gerekenler
 
@@ -183,6 +188,12 @@ Giriş sayfası, perdelerin arasında.
 | Ayarlar fuaye panosunda. | Film menüsü. |
 |---|---|
 | ![Ayarlar fuaye panosunda](screenshots/settings.jpg) | ![Film menüsü](screenshots/menu.jpg) |
+
+### Ekran koruyucu
+
+Başından kalkınca perde kapanıyor.
+
+![Ekran koruyucu](screenshots/screensaver.gif)
 
 ### Telefon
 

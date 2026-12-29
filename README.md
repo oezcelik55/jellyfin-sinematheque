@@ -16,7 +16,7 @@ I got tired of my film archive looking like a folder, so I started changing thin
 4. Paste this as the first line and save:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/oezcelik55/jellyfin-sinematheque@v1.0.0/sinematek.css");
+@import url("https://cdn.jsdelivr.net/gh/oezcelik55/jellyfin-sinematheque@v1.1.0/sinematek.css");
 ```
 
 5. Reload the page with Ctrl+Shift+R.
@@ -34,12 +34,17 @@ The signs are in Turkish by default. To change them, put this under the import l
     --sn-yazi-favori: "FAVOURITE";
     --sn-yazi-ara: "INTERMISSION";
     --sn-yazi-son: "THE END";
+    --sn-yazi-sinema: "YOUR CINEMA";
 }
 ```
 
-Keep the first two under 16 characters or so, otherwise they won't fit on the sign.
+The last one is the name on the screensaver. Keep the first two under 16 characters or so, otherwise they won't fit on the sign.
 
 Colours work the same way. The main ones are `--sn-gold`, `--sn-pink`, `--sn-sheet` and `--sn-ink`.
+
+## Screensaver
+
+In your user settings, go to Display and set the screensaver to **Logo Screensaver**. The plain Jellyfin logo is replaced by a curtain that closes when you walk away. Move the mouse and it goes away. The setting is per browser.
 
 ## Good to know
 
@@ -185,6 +190,12 @@ Login, between the curtains.
 | Settings on a lobby letter board. | Film menu. |
 |---|---|
 | ![Settings on a lobby letter board](screenshots/settings.jpg) | ![Film menu](screenshots/menu.jpg) |
+
+### Screensaver
+
+Leave it alone and the curtain closes.
+
+![Screensaver](screenshots/screensaver.gif)
 
 ### Phone
 
